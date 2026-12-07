@@ -36,7 +36,7 @@ main{max-width:1200px;margin:0 auto;padding:1.2rem}
 .hs{position:absolute;cursor:pointer;border:1px solid transparent;transition:background .2s,border-color .2s}
 .hs::before{content:"";position:absolute;left:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #000a,0 0 10px var(--gold)}
 .hs:hover,.hs.open,.edit .hs{background:#c9a56a22;border-color:var(--gold)}
-.edit .hs{border-style:dashed;cursor:move;touch-action:none}
+.edit .hs{border-style:dashed}
 .hs.draw{background:#b5503f33;border:1px dashed var(--red);pointer-events:none}
 .hs.draw::before{display:none}
 .hide-dots .hs::before{display:none}
@@ -64,6 +64,8 @@ footer.note sup{color:var(--gold);font-style:normal;margin-right:.3em}
 .empty p{margin:.4rem 0 1.4rem;font-style:italic;color:#bfae8a}
 .drag{background:#c9a56a18}
 .thumbs button.over{outline:2px dashed var(--red)}
+/* view-only mode: hide every editing control */
+.view-only #add,.view-only #edit,.view-only #rm,.view-only #exp,.view-only #add2,.view-only .mv{display:none!important}
 button:disabled{opacity:.35;cursor:default;border-color:var(--gold2);color:inherit}
 dialog{background:var(--ink2);color:var(--text);border:1px solid var(--gold);max-width:640px;width:calc(100vw - 24px);padding:1.2rem}
 dialog::backdrop{background:#000b}
@@ -92,6 +94,8 @@ dialog .row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
 <script>
 (()=>{
 const $=s=>document.querySelector(s);
+const VIEW_ONLY=true; // true = visitors can only look. Set to false when editing on your own computer.
+document.body.classList.toggle('view-only',VIEW_ONLY);
 let pages=[],cur=0,edit=false,openId=null,insertAt=null,dragFrom=null,folder=false,dirty=false;
 
 // storage (IndexedDB, optional)
@@ -106,6 +110,7 @@ async function load(){
   pages=all.sort((a,b)=>(a.ord??a.id)-(b.ord??b.id)).map(p=>({...p,file:p.file||'pages/'+p.name+'.'+ext(p.blob.type),url:URL.createObjectURL(p.blob)}))}catch(e){pages=[]}}
 
 async function addFiles(files,at=null){
+  if(VIEW_ONLY)return;
   const imgs=[...files].filter(f=>f.type.startsWith('image/'));
   if(!imgs.length)return;
   let n=Date.now();
@@ -115,6 +120,7 @@ async function addFiles(files,at=null){
   closeCard();render();
 }
 function reorder(from,to){
+  if(VIEW_ONLY)return;
   if(from===to||to<0||to>=pages.length)return;
   const [p]=pages.splice(from,1);pages.splice(to,0,p);cur=to;
   pages.forEach((q,i)=>q.ord=i);pages.forEach(save);closeCard();render();
@@ -142,7 +148,7 @@ function render(){
   app.innerHTML=`<div class="run"><span></span><span>${cur+1} / ${pages.length}</span></div>
   <div class="plate"><div class="stage ${edit?'edit':''}" id="stage"><img src="${p.url}" alt="${esc(p.name)}"><div class="ov" id="ov"></div></div></div>
   <div class="nav"><button id="prev">Previous</button><button id="next">Next</button></div>
-  <div class="nav"><button id="mvl">Move earlier</button><button id="mvr">Move later</button><button id="ins">Insert pages before this one</button></div>
+  <div class="nav mv"><button id="mvl">Move earlier</button><button id="mvr">Move later</button><button id="ins">Insert pages before this one</button></div>
   <p class="hint">${edit?'Drag over the page to draw a note box. Click a box to edit it.':'Click a gold marker to read its note.'}</p>`;
   $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
   $('#mvl').onclick=()=>reorder(cur,cur-1);$('#mvr').onclick=()=>reorder(cur,cur+1);
@@ -152,7 +158,7 @@ function render(){
   th.style.display='';
   if(rebuild){th._sig=sig;th.innerHTML='';
   pages.forEach((q,i)=>{const b=document.createElement('button');if(i===cur)b.className='on';b.setAttribute('aria-label','Page '+(i+1));b.innerHTML=`<img src="${q.url}" alt="" draggable="false">`;b.onclick=()=>go(i);
-    b.draggable=true;b.title='Drag to reorder';
+    b.draggable=!VIEW_ONLY;if(!VIEW_ONLY)b.title='Drag to reorder';
     b.ondragstart=e=>{dragFrom=i;e.dataTransfer.setData('text/plain',String(i));e.dataTransfer.effectAllowed='move'};
     b.ondragover=e=>{if(dragFrom==null)return;e.preventDefault();b.classList.add('over')};
     b.ondragleave=()=>b.classList.remove('over');
@@ -175,24 +181,8 @@ function drawSpots(){
     const d=document.createElement('div');d.className='hs'+(n.id===openId?' open':'');d.dataset.id=n.id;
     d.style.cssText=`left:${n.x}%;top:${n.y}%;width:${n.w}%;height:${n.h}%`;
     if(n.title)d.title=n.title;
-    d.addEventListener('pointerdown',e=>{
-      e.stopPropagation();
-      if(!edit||e.button!==0)return;
-      const r=$('#ov').getBoundingClientRect(),sx=e.clientX,sy=e.clientY,ox=n.x,oy=n.y;let moved=false;
-      const mv=ev=>{
-        const dx=ev.clientX-sx,dy=ev.clientY-sy;
-        if(!moved&&Math.hypot(dx,dy)<4)return;
-        if(!moved){moved=true;closeCard()}
-        n.x=Math.max(0,Math.min(100-n.w,ox+dx/r.width*100));n.y=Math.max(0,Math.min(100-n.h,oy+dy/r.height*100));
-        d.style.left=n.x+'%';d.style.top=n.y+'%';
-      };
-      const up=()=>{
-        removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
-        if(moved){d._drag=true;setTimeout(()=>d._drag=false,60);save(pages[cur])}
-      };
-      addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up);
-    });
-    d.onclick=e=>{e.stopPropagation();if(d._drag)return;showCard(n,d)};
+    d.addEventListener('pointerdown',e=>e.stopPropagation());
+    d.onclick=e=>{e.stopPropagation();showCard(n,d)};
     ov.appendChild(d);
   });
 }
@@ -239,7 +229,7 @@ function showCard(n,el,isNew){
   }else{
     if(n.title){const h=document.createElement('h3');h.textContent=n.title;c.append(h)}
     if(n.text){const p=document.createElement('p');p.textContent=n.text;c.append(p)}
-    else if(!n.title){const p=document.createElement('p');p.textContent='(No text yet. Switch to Edit notes to add some.)';c.append(p)}
+    else if(!n.title){const p=document.createElement('p');p.textContent='(No text.)';c.append(p)}
   }
   place(c,el);
 }
@@ -250,7 +240,7 @@ function place(c,el){
   c.style.left=l+'px';c.style.top=t+'px';
 }
 function closeCard(){openId=null;$('#card').hidden=true;document.querySelectorAll('.hs.open').forEach(h=>h.classList.remove('open'))}
-function removeNote(n){const p=pages[cur];p.notes=p.notes.filter(m=>m!==n);save(p);if(!$('#card').hidden)closeCard();if($('#ov'))drawSpots()}
+function removeNote(n){if(VIEW_ONLY)return;const p=pages[cur];p.notes=p.notes.filter(m=>m!==n);save(p);if(!$('#card').hidden)closeCard();if($('#ov'))drawSpots()}
 
 // controls
 $('#add').onclick=()=>{insertAt=null;$('#file').click()};
@@ -280,6 +270,7 @@ $('#dclose').onclick=()=>dlg.close();
 $('#dcopy').onclick=async()=>{ta.value=data();ta.select();try{await navigator.clipboard.writeText(ta.value);st.textContent='Copied to the clipboard.'}catch(e){document.execCommand('copy');st.textContent='Selected. Press Ctrl+C (or Cmd+C) to copy.'}dirty=false};
 $('#ddl').onclick=()=>{ta.value=data();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ta.value],{type:'application/json'}));a.download='notes.json';a.click();st.textContent='If no file appeared, use Copy instead.';dirty=false};
 function importText(t){
+  if(VIEW_ONLY)return;
   let j;try{j=JSON.parse(t)}catch(e){st.textContent='That text is not valid JSON.';return}
   if(!j||!Array.isArray(j.pages)){st.textContent='No pages list found in that text.';return}
   const by=new Map(pages.map(p=>[p.name.toLowerCase(),p]));
