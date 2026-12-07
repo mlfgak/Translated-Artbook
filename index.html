@@ -40,16 +40,18 @@ main{max-width:1200px;margin:0 auto;padding:1.2rem}
 .hs.draw{background:#b5503f33;border:1px dashed var(--red);pointer-events:none}
 .hs.draw::before{display:none}
 .hide-dots .hs::before{display:none}
-.card{position:fixed;z-index:20;width:min(340px,calc(100vw - 24px));background:var(--paper);color:#2a1d12;padding:1rem 1.1rem 1.1rem;line-height:1.4;box-shadow:0 14px 40px #000c,inset 0 0 0 1px var(--gold2);border-left:5px solid var(--gold2);animation:pop .15s ease-out;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
+.card{--glass:rgba(18,13,11,.78);position:fixed;z-index:20;width:max-content;min-width:min(200px,calc(100vw - 24px));max-width:min(700px,calc(100vw - 24px));background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(1.15);backdrop-filter:blur(14px) saturate(1.15);color:var(--text);padding:1.1rem 2.6rem 1.2rem 1.4rem;line-height:1.5;box-shadow:0 14px 40px #000c,inset 0 0 0 1px var(--gold2);border-left:5px solid var(--gold2);animation:pop .15s ease-out;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);overflow-y:auto;overscroll-behavior:contain}
 @keyframes pop{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.card{animation:none}}
-.card h3{margin:0 0 .35rem;font-weight:600;font-size:1.35rem;color:#6b4a1f}
-.card p{margin:0;white-space:pre-wrap;font-size:1.05rem}
-.card .x{position:absolute;right:.4rem;top:.2rem;border:0;font-size:1.4rem;color:#6b4a1f;padding:.1em .4em}
-.card input,.card textarea{width:100%;font:inherit;background:#f6ecd4;color:#2a1d12;border:1px solid var(--gold2);padding:.35em .5em;margin-bottom:.5rem}
+.card.editing{width:min(700px,calc(100vw - 24px))}
+.card h3{margin:0 0 .35rem;font-weight:600;font-size:1.35rem;color:var(--gold)}
+.card p{margin:0;white-space:pre-wrap;font-size:1.1rem}
+.card .x{position:absolute;right:.4rem;top:.2rem;border:0;font-size:1.4rem;color:var(--gold);padding:.1em .4em}
+.card input,.card textarea{width:100%;font:inherit;background:#ffffff14;color:var(--text);border:1px solid var(--gold2);padding:.35em .5em;margin-bottom:.5rem}
 .card textarea{min-height:7rem;resize:vertical}
 .card .row{display:flex;gap:.5rem}
-.card button{color:#4a3315;border-color:#8f7143}
+.card button{color:var(--gold);border-color:var(--gold2)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.card{--glass:rgba(18,13,11,.95)}}
 .card button.del{margin-left:auto;color:var(--red);border-color:var(--red)}
 .thumbs{display:flex;gap:.6rem;overflow-x:auto;padding:1.1rem .4rem .4rem;margin-top:.6rem}
 .thumbs button{flex:none;padding:0;height:64px;opacity:.55;border-width:1px;line-height:0}
@@ -215,7 +217,7 @@ const clamp=v=>Math.max(0,Math.min(100,v));
 function showCard(n,el,isNew){
   openId=n.id;
   document.querySelectorAll('.hs').forEach(h=>h.classList.toggle('open',h===el));
-  const c=$('#card');c.hidden=false;c.innerHTML='';
+  const c=$('#card');c.hidden=false;c.innerHTML='';c.classList.toggle('editing',!!edit);
   const x=document.createElement('button');x.className='x';x.textContent='×';x.setAttribute('aria-label','Close');x.onclick=()=>{if(isNew&&!n.title&&!n.text)removeNote(n);closeCard()};c.appendChild(x);
   if(edit){
     const t=document.createElement('input');t.placeholder='Title (optional)';t.value=n.title;
@@ -235,8 +237,10 @@ function showCard(n,el,isNew){
 }
 function place(c,el){
   const r=el.getBoundingClientRect(),w=c.offsetWidth,h=c.offsetHeight;
-  let l=r.right+12;if(l+w>innerWidth-8)l=r.left-w-12;if(l<8)l=Math.max(8,Math.min(r.left,innerWidth-w-8));
-  let t=Math.max(8,Math.min(r.top,innerHeight-h-8));
+  let l=r.right+12,t=null;if(l+w>innerWidth-8)l=r.left-w-12;
+  if(l<8){l=Math.max(8,Math.min(r.left,innerWidth-w-8));
+    if(r.bottom+12+h<=innerHeight-8)t=r.bottom+12;else if(r.top-12-h>=8)t=r.top-12-h}
+  if(t===null)t=Math.max(8,Math.min(r.top,innerHeight-h-8));
   c.style.left=l+'px';c.style.top=t+'px';
 }
 function closeCard(){openId=null;$('#card').hidden=true;document.querySelectorAll('.hs.open').forEach(h=>h.classList.remove('open'))}
