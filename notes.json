@@ -157,8 +157,8 @@
         },
         {
           "id": 1795654795413,
-          "x": 60.158401103761136,
-          "y": 41.95223211483693,
+          "x": 60.01101941419598,
+          "y": 40.09850734453666,
           "w": 28.581267818340947,
           "h": 7.356051816932485,
           "title": "",
@@ -166,8 +166,8 @@
         },
         {
           "id": 1795654804544,
-          "x": 50.58540235126174,
-          "y": 29.391894987437016,
+          "x": 49.92217350371639,
+          "y": 27.320086295809933,
           "w": 28.030301517671568,
           "h": 7.706342362115311,
           "title": "",
@@ -175,8 +175,8 @@
         },
         {
           "id": 1795654817688,
-          "x": 42.183195165275706,
-          "y": 21.635513164137908,
+          "x": 41.81473531911174,
+          "y": 19.400138931737906,
           "w": 29.06336464502769,
           "h": 6.455310972912127,
           "title": "",
@@ -744,8 +744,8 @@
         },
         {
           "id": 1795476571767,
-          "x": 57.33471063523958,
-          "y": 40.00756848277921,
+          "x": 59.177009866059414,
+          "y": 40.53158596399471,
           "w": 34.91735925842284,
           "h": 10.796494764378956,
           "title": "Management of Arcanists",
@@ -929,7 +929,7 @@
           "y": 56.53902285855774,
           "w": 16.11570255533229,
           "h": 3.5520713147943823,
-          "title": "Behind-the-Scenes Perspective",
+          "title": "Behind the Scenes",
           "text": ""
         },
         {
@@ -966,8 +966,8 @@
         },
         {
           "id": 1795564799368,
-          "x": 3.323674723561964,
-          "y": 50.0008641526594,
+          "x": 4.207976105455055,
+          "y": 49.13965430837451,
           "w": 32.71349799654828,
           "h": 11.690015303700235,
           "title": "",
@@ -975,8 +975,8 @@
         },
         {
           "id": 1795564837009,
-          "x": 3.6232637821422564,
-          "y": 62.15209886082463,
+          "x": 4.507565164035347,
+          "y": 61.50618993764996,
           "w": 30.509644616279804,
           "h": 14.587537988638246,
           "title": "",
@@ -988,7 +988,7 @@
           "y": 45.269733464893875,
           "w": 13.154271825244406,
           "h": 2.64773795515854,
-          "title": "Behind-the-Scenes Perspective",
+          "title": "Behind the Scenes",
           "text": ""
         }
       ]
@@ -1020,7 +1020,7 @@
           "y": 46.307415524149455,
           "w": 13.32644682380207,
           "h": 3.301375202940619,
-          "title": "Behind-the-Scenes Perspective",
+          "title": "Behind the Scenes",
           "text": ""
         },
         {
@@ -1492,7 +1492,7 @@
           "y": 49.68087850055638,
           "w": 12.878787361308692,
           "h": 3.7482430110885474,
-          "title": "Behind-the-Scenes Perspective",
+          "title": "Behind the Scenes",
           "text": ""
         },
         {
@@ -1533,7 +1533,7 @@
           "y": 51.06114337321072,
           "w": 14.049586809428124,
           "h": 3.552924869357369,
-          "title": "Behind-the-Scenes Perspective",
+          "title": "Behind the Scenes",
           "text": ""
         },
         {
@@ -1833,7 +1833,7 @@
           "y": 45.12794515765695,
           "w": 14.876033633230197,
           "h": 3.853171181057654,
-          "title": "",
+          "title": "Behind the Scenes",
           "text": ""
         },
         {
@@ -1883,7 +1883,7 @@
           "y": 47.35889251509614,
           "w": 15.327930443758657,
           "h": 3.3668579581678273,
-          "title": "Behind-the-Scenes Perspective",
+          "title": "Behind the Scenes",
           "text": ""
         }
       ]
@@ -2074,7 +2074,7 @@
           "y": 70.47747923467736,
           "w": 25.413224725502054,
           "h": 10.458607218739417,
-          "title": "Travel Guide",
+          "title": "Trail Guide",
           "text": ""
         },
         {
@@ -2260,8 +2260,8 @@
           "y": 95.57031031548026,
           "w": 16.528925967233327,
           "h": 2.752264856624109,
-          "title": "",
-          "text": "She returned to the crown of the oak tree,"
+          "title": "She returned to the crown of the oak tree,",
+          "text": ""
         },
         {
           "id": 1795998143723,
@@ -2269,8 +2269,8 @@
           "y": 95.61094048247271,
           "w": 18.939394337454843,
           "h": 2.802307181187146,
-          "title": "",
-          "text": "as if returning to her mother's embrace."
+          "title": "as if returning to her mother's embrace.",
+          "text": ""
         }
       ]
     },
@@ -2589,6 +2589,61 @@
       ]
     },
     {
+      "file": "pages/compressed_img20261120_09264334.png",
+      "notes": [
+        {
+          "id": 1796687681371,
+          "x": 2.4318344224570696,
+          "y": 96.19467255383896,
+          "w": 11.864407327592264,
+          "h": 1.5002507084465577,
+          "title": "Times change and circumstances shift,",
+          "text": ""
+        },
+        {
+          "id": 1796687686399,
+          "x": 69.93367852080823,
+          "y": 96.08751135096493,
+          "w": 25.718492764443994,
+          "h": 2.4111178669808737,
+          "title": "yet only noble conviction remains eternal .",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "file": "pages/compressed_img20261120_09310229.png",
+      "notes": [
+        {
+          "id": 1796687994832,
+          "x": 3.3898308658210428,
+          "y": 56.45971868520216,
+          "w": 21.8865154243647,
+          "h": 12.811770908867501,
+          "title": "Paladin Swordsmanship",
+          "text": "Before becoming \"A Knight,\" the knight had already truly grasped the spirit of chivalry and fused it into his swordsmanship. This allowed his blade techniques to frequently unleash even greater power. Today, the soul belonging to the knight can still wield this power with practiced ease, and his swordsmanship has grown all the more extraordinary through the honing of time and experience."
+        },
+        {
+          "id": 1796687997761,
+          "x": 71.84966859641064,
+          "y": 42.46366598315613,
+          "w": 24.39204069160435,
+          "h": 11.681321319713064,
+          "title": "Udimo",
+          "text": "An antique-type Udimo, exceedingly rare.\nHeavy-hilted and sharp-edged, often coated in thick lubricating grease. Occasionally accompanied by metallic clanging and ringing sounds; reciting the Code of Chivalry can restore it to calm.\nBear in mind: avoid telling too many knight jokes during daily companionship to reduce metallic noise after nightfall."
+        },
+        {
+          "id": 1796688009172,
+          "x": 18.349300057852965,
+          "y": 83.69818760737692,
+          "w": 79.36624861481789,
+          "h": 11.250673954963219,
+          "title": "",
+          "text": "Codename:\nA Knight\nTime:\nAn arcanist's work. Might be exhibited during the Middle Ages. Not much else is known about it. Exhibited in the Frankish Kingdom and the surrounding regions.\nDimensions:\n59 3/50 × 31 6/25 × 5 3/25 in.\nMedium:\nUnnamed Blood\nNotes: \nLeather — amber, oakmoss, fine ointment\nInspiration: \nSoul of a Knight [Spirit] — Chivalric Art"
+        }
+      ]
+    },
+    {
       "file": "pages/compressed_img20261106_12005151.png",
       "notes": [
         {
@@ -2606,8 +2661,8 @@
           "y": 95.65645610473443,
           "w": 35.05509295198411,
           "h": 2.60214170077397,
-          "title": "",
-          "text": "What kind of marvels will await her there?"
+          "title": "What kind of marvels will await her there?",
+          "text": ""
         }
       ]
     },
@@ -3175,7 +3230,7 @@
           "y": 95.76079126181341,
           "w": 14.959472003157458,
           "h": 2.7277797299493187,
-          "title": "Knowing to turn back when lost,",
+          "title": "is the supreme, best course of action.",
           "text": ""
         }
       ]
@@ -3523,6 +3578,161 @@
           "h": 11.782406249036868,
           "title": "",
           "text": "We hereby extend our most sincere gratitude and appreciation to the several volunteer plushies who participated in this bite-resistance experiment. You protected the property integrity and personal safety of countless projects at the Computing Center, and also saved our battle-scarred mental well-being.\n\nThis was a great sacrifice. From all members of the Logistics Service Department, Laplace Computing Center."
+        }
+      ]
+    },
+    {
+      "file": "pages/compressed_img20261112_11513348.png",
+      "notes": [
+        {
+          "id": 1796688319034,
+          "x": 5.969049788968806,
+          "y": 95.76642214411994,
+          "w": 14.001474154230717,
+          "h": 2.1528894216189087,
+          "title": "A singing...",
+          "text": ""
+        },
+        {
+          "id": 1796688320870,
+          "x": 88.65143420813686,
+          "y": 96.44904547270063,
+          "w": 7.885049703510589,
+          "h": 1.7328136811907342,
+          "title": "little star.",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "file": "pages/compressed_img20261112_11544717.png",
+      "notes": [
+        {
+          "id": 1796688429969,
+          "x": 1.9159914811651777,
+          "y": 60.414340519806856,
+          "w": 29.476784881991758,
+          "h": 10.008474170704815,
+          "title": "Unknown",
+          "text": "Voyager's Arcanum can generate twinkling points of light and trigger strong fluctuations in arcane energy, yet because Voyager has refused research into herself, no clear definition or answer regarding her Arcanum has been obtained to this day."
+        },
+        {
+          "id": 1796688433778,
+          "x": 69.12306798369772,
+          "y": 42.16359506391908,
+          "w": 28.59248068897314,
+          "h": 12.25636504014421,
+          "title": "Udimo",
+          "text": "???-type Udimo, Extremely Rare. \nIt cannot be directly observed by any known scientific methods.\nAble to adapt to various environments, it does seem to be friendly and does not show aggression towards others. Appears to be fascinated by sounds and music, capable of emitting signals similar to radio waves, though their meaning is indecipherable."
+        },
+        {
+          "id": 1796688507059,
+          "x": 15.917465635395894,
+          "y": 83.4820005233218,
+          "w": 81.28224150154583,
+          "h": 11.346505422358575,
+          "title": "",
+          "text": "Codename: \nVoyager\nTime:\nA supernatural work exhibited in the middle of the 20th century. Completed in autumn, on November 12th. \nLocation:\nFirst place of exhibition unknown. This exhibit had been displayed all over the world and was last found in the Union of Soviet Socialist Republics before being controlled by the Foundation.\nDimensions: \n64 11/64 × 34 7/8 × 22 53/64 in.\nMedium: \nEntropy\nNotes: \nFloral — lavender, violet, lily of the valley, amber\nInspiration: \nTraveler Among the Stars [Star] — Musical Instrument Performance."
+        }
+      ]
+    },
+    {
+      "file": "pages/compressed_img20261120_09372237.png",
+      "notes": [
+        {
+          "id": 1796688917556,
+          "x": 2.5792189231477636,
+          "y": 69.68160360872348,
+          "w": 37.73029021497801,
+          "h": 18.600159728560826,
+          "title": "",
+          "text": "The girl, or rather, given our understanding of the universe at the time, we could only temporarily record this seemingly observed extraterrestrial life form as a \"girl\".\nEven such an elusive life form was, at the beginning of the story, nothing more than a girl trying to salvage a sound in the galaxy.\nShe gently wrapped it up.\nThen, a noisy, strange vibration began to occur in the air. More than 50 awkward \"sounds\" of different frequencies rang out one after another."
+        },
+        {
+          "id": 1796688920932,
+          "x": 41.41488867661768,
+          "y": 81.16182231372454,
+          "w": 56.22697477352166,
+          "h": 15.343751173793535,
+          "title": "",
+          "text": "\"This is a gift from a tiny planet far away. It is an epitome of our voice, science, image, music, thoughts, and feelings. This sound of Earth is meant to give us hope, our determination, and our best wishes to distant worlds in this vast and awe-inspiring universe.\"\nThe girl's gaze followed the path of the gilded box back to its original location. She opened her mouth, but no air vibrations that could be defined as \"sound\" came out of her mouth.\nThe girl stretched her body, adjusting her angle little by little, and then, carefully and firmly, she embarked on that long journey along that delicate, endless path."
+        },
+        {
+          "id": 1796688923478,
+          "x": 45.541637829203886,
+          "y": 67.36348402217503,
+          "w": 23.212970308329865,
+          "h": 11.92176351330069,
+          "title": "Trail Guide",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "file": "pages/compressed_img20261120_09463493.png",
+      "notes": [
+        {
+          "id": 1796689213796,
+          "x": 22.402358365656593,
+          "y": 9.249999788072374,
+          "w": 30.287398230227804,
+          "h": 6.666666666666666,
+          "title": "Violin",
+          "text": "It is a mediocre violin, but it has been carefully maintained along its time-honored history. Anyone can tell that every owner took good care of it. "
+        },
+        {
+          "id": 1796689216120,
+          "x": 26.676492018933494,
+          "y": 21.25,
+          "w": 32.49816011833714,
+          "h": 8.000000847710506,
+          "title": "Star-shaped Hair Accessory",
+          "text": "A set of golden accessories which graces her appearance to quite an extent. The confusing thing is, they are not made of any known material, and there are no signs of polishing on the surface at all. "
+        },
+        {
+          "id": 1796689218120,
+          "x": 24.539426597857812,
+          "y": 34.13888931274414,
+          "w": 31.687546770101086,
+          "h": 5.555553436279297,
+          "title": "Uniform",
+          "text": "A casual variant of school uniform. Similar to the hair accessories, it is also made of an unknown material."
+        },
+        {
+          "id": 1796689221041,
+          "x": 65.07000967589408,
+          "y": 28.36111068725586,
+          "w": 29.845241917030208,
+          "h": 10.00000211927626,
+          "title": "",
+          "text": "A friendly letter sent to some distant planet.\nIt was caught steadily by a pair of equally friendly hands, like a golden dove.\nYes, friend, she is whispering to you,\nWelcome to the universe."
+        },
+        {
+          "id": 1796689225154,
+          "x": 12.969786866084165,
+          "y": 57.69444253709581,
+          "w": 48.784084194334234,
+          "h": 13.666666878594299,
+          "title": "",
+          "text": "Voyager is a rather special character, and this uniqueness is reflected not only in her presentation and lore, but also in how she came to be.\nAfter listening to some of the players' feedback, we wanted to design a character that would provide players with a sense of fun and companionship that was different from other regular characters on the main interface. The character \"Voyager\" was born based on this idea.\nTo that end, we established the following expressive traits for her: rich movements and expressions, few words, and gentle, classic music."
+        },
+        {
+          "id": 1796689231480,
+          "x": 27.634487056734695,
+          "y": 73.08333290947809,
+          "w": 47.82608915653303,
+          "h": 23.888886769612625,
+          "title": "",
+          "text": "After identifying the key characteristics, our challenge was to integrate them seamlessly and harmoniously into the design of the figure itself. In a moment of inspiration, we chose the Voyager spacecraft as one of her design prototypes.\nBut more than the Voyager itself, we want to express the beautiful vision of \"encounter\" that the Voyager embodies—which is why Voyager is an invited visitor, rather than the Voyager itself.\nAlthough she hails from outer space and possesses immense power, Voyager is at heart a harmless, friendly girl (sort of). For this reason, we chose a Soviet school uniform as her outfit prototype, hoping to further emphasize her harmless girlhood and create a contrast with her status as a visitor from the cosmos.\nIt's worth mentioning that the clothes and accessories worn by Voyager are essentially just mimicry, not real fabric and metal. This is reflected in both the character illustration and the animation. The violin, on the other hand, is a gift from someone else.\nWe hoped that Voyager would express emotions through playing different pieces of music, but we encountered many problems during the implementation phase. To make the violin fingering more realistic, we specifically recorded videos of actual performances for the animation team to reference. The project team unanimously agreed that she was the most complex character in the animation to date (until… they met a certain sheepdog)."
+        },
+        {
+          "id": 1796689428060,
+          "x": 10.611643288409674,
+          "y": 52.69444359673394,
+          "w": 20.265291539018143,
+          "h": 4.000000423855255,
+          "title": "Draft Notes",
+          "text": ""
         }
       ]
     }
